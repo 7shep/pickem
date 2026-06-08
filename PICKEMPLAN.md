@@ -5,8 +5,7 @@
 
 **Status:** Design / pre-implementation
 **Date:** 2026-06-07
-**Owners:** Alex + friend (Queens University Web Dev Club)
-
+**Owners:** Alex + friend
 ---
 
 ## 1. Goals
