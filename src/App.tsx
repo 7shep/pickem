@@ -1,121 +1,63 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import './App.css'
 
+import { getSupabaseBrowserClient } from './lib/supabase/client'
+import { getSupabaseConfigSummary, supabaseEnv } from './lib/supabase/env'
+
 function App() {
-  const [count, setCount] = useState(0)
+  const clientStatus = supabaseEnv.configured
+    ? `Ready: ${getSupabaseBrowserClient().auth ? 'browser client initialized' : 'client unavailable'}`
+    : 'Waiting for local or hosted Supabase credentials'
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
+    <main className="app-shell">
+      <section className="hero-panel">
+        <p className="eyebrow">Backend Foundation</p>
+        <h1>Pickem is wired for Supabase.</h1>
+        <p className="lede">
+          The repo now includes the local Supabase project, the first database
+          migration, and a privileged MLB sync function. Frontend app code will
+          consume the shared browser client from <code>src/lib/supabase/client.ts</code>.
+        </p>
+      </section>
+
+      <section className="status-grid" aria-label="Backend setup status">
+        <article className="status-card">
+          <h2>Frontend Env</h2>
+          <p>{getSupabaseConfigSummary()}</p>
+        </article>
+
+        <article className="status-card">
+          <h2>Browser Client</h2>
+          <p>{clientStatus}</p>
+        </article>
+
+        <article className="status-card">
+          <h2>Database</h2>
           <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
+            Core sports, teams, games, leagues, league members, picks, RLS, and
+            the leaderboard view live in the initial Supabase migration.
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
+        </article>
+
+        <article className="status-card">
+          <h2>MLB Sync</h2>
+          <p>
+            <code>sync-mlb-schedule</code> upserts schedule data and final
+            results through a privileged server-side path.
+          </p>
+        </article>
       </section>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
+      <section className="checklist-panel">
+        <h2>Next local steps</h2>
+        <ol>
+          <li>Copy <code>.env.example</code> to <code>.env.local</code>.</li>
+          <li>Run <code>npm run supabase:start</code>.</li>
+          <li>Run <code>npm run supabase:status</code> to inspect local keys.</li>
+          <li>Serve or deploy the MLB sync function when you are ready.</li>
+        </ol>
       </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    </main>
   )
 }
 
